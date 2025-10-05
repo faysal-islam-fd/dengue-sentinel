@@ -1,0 +1,123 @@
+{
+  "$themes": [
+    {
+      "id": "dengue-sentinel-dark",
+      "name": "Dengue Sentinel (Dark)",
+      "selectedTokenSets": {
+        "core": "source",
+        "semantic": "enabled"
+      },
+      "$figmaStyleReferences": {}
+    }
+  ],
+  "core": {
+    "color": {
+      "primary": { "value": "#00B3A4" },
+      "primaryDark": { "value": "#008E84" },
+      "accent": {
+        "coral": { "value": "#FF7A59" },
+        "amber": { "value": "#FFB020" }
+      },
+      "bg": { "value": "#111417" },
+      "surface": { "value": "#171B1F" },
+      "surfaceAlt": { "value": "#1E242A" },
+      "text": {
+        "primary": { "value": "#E9EDF2" },
+        "secondary": { "value": "#AAB4BF" }
+      },
+      "status": {
+        "success": { "value": "#23C16B" },
+        "warning": { "value": "#FFB020" },
+        "error": { "value": "#FF5A52" }
+      }
+    },
+    "radius": {
+      "sm": { "value": "8px" },
+      "md": { "value": "12px" },
+      "lg": { "value": "16px" },
+      "xl": { "value": "20px" }
+    },
+    "space": {
+      "xs": { "value": "4px" },
+      "sm": { "value": "8px" },
+      "md": { "value": "12px" },
+      "lg": { "value": "16px" },
+      "xl": { "value": "20px" },
+      "2xl": { "value": "24px" },
+      "3xl": { "value": "32px" }
+    },
+    "elevation": {
+      "low": { "value": "0 2px 4px rgba(0,179,164,0.10)" },
+      "mid": { "value": "0 4px 10px rgba(0,179,164,0.20)" }
+    },
+    "font": {
+      "family": { "value": "Roboto, Inter, system-ui" },
+      "weight": {
+        "regular": { "value": "400" },
+        "medium": { "value": "500" },
+        "bold": { "value": "700" }
+      },
+      "size": {
+        "xs": { "value": "10px" },
+        "sm": { "value": "12px" },
+        "md": { "value": "14px" },
+        "lg": { "value": "16px" },
+        "xl": { "value": "18px" },
+        "2xl": { "value": "20px" },
+        "3xl": { "value": "22px" },
+        "4xl": { "value": "24px" }
+      }
+    }
+  },
+  "semantic": {
+    "app": {
+      "bg": { "value": "{core.color.bg}" },
+      "surface": { "value": "{core.color.surface}" },
+      "surfaceAlt": { "value": "{core.color.surfaceAlt}" }
+    },
+    "text": {
+      "primary": { "value": "{core.color.text.primary}" },
+      "secondary": { "value": "{core.color.text.secondary}" },
+      "onPrimary": { "value": "#FFFFFF" }
+    },
+    "brand": {
+      "primary": { "value": "{core.color.primary}" },
+      "primaryDark": { "value": "{core.color.primaryDark}" },
+      "accentAmber": { "value": "{core.color.accent.amber}" },
+      "accentCoral": { "value": "{core.color.accent.coral}" }
+    },
+    "status": {
+      "success": { "value": "{core.color.status.success}" },
+      "warning": { "value": "{core.color.status.warning}" },
+      "error": { "value": "{core.color.status.error}" }
+    },
+    "component": {
+      "card": {
+        "bg": { "value": "{core.color.surface}" },
+        "border": { "value": "rgba(255,255,255,0.12)" },
+        "radius": { "value": "{core.radius.md}" }
+      },
+      "chip": {
+        "selectedBg": { "value": "rgba(0,179,164,0.20)" },
+        "selectedBorder": { "value": "{core.color.primary}" },
+        "unselectedBg": { "value": "{core.color.surfaceAlt}" }
+      },
+      "badge": {
+        "amberBg": { "value": "rgba(255,176,32,0.20)" },
+        "amberText": { "value": "{core.color.accent.amber}" }
+      },
+      "elevatedShadow": { "value": "{core.elevation.mid}" }
+    },
+    "typography": {
+      "display": { "fontFamily": "{core.font.family}", "fontWeight": "{core.font.weight.bold}", "fontSize": "{core.font.size.4xl}", "lineHeight": "120%" },
+      "h1": { "fontFamily": "{core.font.family}", "fontWeight": "{core.font.weight.bold}", "fontSize": "{core.font.size.3xl}", "lineHeight": "120%" },
+      "h2": { "fontFamily": "{core.font.family}", "fontWeight": "{core.font.weight.bold}", "fontSize": "{core.font.size.2xl}", "lineHeight": "120%" },
+      "title": { "fontFamily": "{core.font.family}", "fontWeight": "{core.font.weight.bold}", "fontSize": "{core.font.size.xl}", "lineHeight": "130%" },
+      "body": { "fontFamily": "{core.font.family}", "fontWeight": "{core.font.weight.regular}", "fontSize": "{core.font.size.md}", "lineHeight": "140%" },
+      "caption": { "fontFamily": "{core.font.family}", "fontWeight": "{core.font.weight.regular}", "fontSize": "{core.font.size.sm}", "lineHeight": "140%" },
+      "small": { "fontFamily": "{core.font.family}", "fontWeight": "{core.font.weight.medium}", "fontSize": "{core.font.size.xs}", "lineHeight": "140%" }
+    }
+  }
+}
+
+

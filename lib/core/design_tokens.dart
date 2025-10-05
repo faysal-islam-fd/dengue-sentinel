@@ -1,4 +1,5 @@
-﻿import  package:flutter/material.dart;
+﻿import 'package:flutter/material.dart';
+
 class AppColors {
   static const Color primary = Color(0xFF00B3A4);
   static const Color primaryDark = Color(0xFF008E84);
@@ -15,13 +16,15 @@ class AppColors {
 }
 
 enum RiskLevel { low, moderate, high, critical }
+
 extension RiskLevelX on RiskLevel {
   String get label => switch (this) {
-        RiskLevel.low => Low,
-        RiskLevel.moderate => Moderate,
-        RiskLevel.high => High,
-        RiskLevel.critical => Critical,
+        RiskLevel.low => 'Low',
+        RiskLevel.moderate => 'Moderate',
+        RiskLevel.high => 'High',
+        RiskLevel.critical => 'Critical',
       };
+
   Color get color => switch (this) {
         RiskLevel.low => AppColors.primary,
         RiskLevel.moderate => AppColors.accentAmber,
