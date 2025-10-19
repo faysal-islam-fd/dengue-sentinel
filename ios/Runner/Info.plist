@@ -45,5 +45,12 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<!-- Camera and Location Permissions -->
+	<key>NSCameraUsageDescription</key>
+	<string>This app needs camera access to take photos of mosquito larva for reporting to health authorities.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>This app needs location access to tag larva reports with GPS coordinates for accurate mapping.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>This app needs photo library access to select images of mosquito larva for reporting.</string>
 </dict>
 </plist>

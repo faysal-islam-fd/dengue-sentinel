@@ -3,8 +3,12 @@ import 'package:provider/provider.dart';
 import 'ui/screens/main_navigation.dart';
 import 'core/design_tokens.dart';
 import 'core/providers/dengue_provider.dart';
+import 'core/config/environment.dart';
 
 void main() {
+  // Print environment configuration
+  Environment.printConfig();
+  
   runApp(
     MultiProvider(
       providers: [

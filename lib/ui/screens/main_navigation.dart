@@ -3,6 +3,7 @@ import '../../core/design_tokens.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
 import 'contact_screen.dart';
+import 'larva_report_screen.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -24,7 +25,7 @@ class _MainNavigationState extends State<MainNavigation> {
     const HomeScreen(),
     const MapScreen(),
     const AnalyticsScreen(),
-    const ContactScreen(),
+    const LarvaReportScreen(),
     const ProfileScreen(),
   ];
 
@@ -57,8 +58,8 @@ class _MainNavigationState extends State<MainNavigation> {
             label: 'Analytics',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.contact_support),
-            label: 'Contact',
+            icon: Icon(Icons.bug_report),
+            label: 'Report',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),

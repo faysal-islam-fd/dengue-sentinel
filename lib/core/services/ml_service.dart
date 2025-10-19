@@ -3,12 +3,15 @@ import 'package:http/http.dart' as http;
 import '../../models/ml_prediction.dart';
 import '../../models/weather_data.dart';
 import '../../models/dengue_case.dart';
+import '../config/environment.dart';
 
 class MLService {
-  // In production, this would be your actual backend URL
-  static const String baseUrl = 'https://api.denguesentinel.bd';
-  // For development/demo, we'll simulate responses
-  static const bool useMockData = true;
+  // Use environment configuration
+  static String get baseUrl => Environment.apiBaseUrl;
+  static bool get useMockData => Environment.useMockData;
+  
+  // HTTP client with timeout
+  static const Duration _timeout = Duration(seconds: 30);
 
   // Predict dengue outbreak for a specific location
   Future<MLPrediction> predictOutbreak({
@@ -18,9 +21,11 @@ class MLService {
     List<DengueCase>? historicalCases,
   }) async {
     if (useMockData) {
+      print('[ML Service] Using MOCK data for prediction');
       return _generateMockPrediction(district, division);
     }
 
+    print('[ML Service] Calling REAL ML API: $baseUrl/api/v1/predict/outbreak');
     try {
       final response = await http.post(
         Uri.parse('$baseUrl/api/v1/predict/outbreak'),
@@ -31,14 +36,20 @@ class MLService {
           'weather_data': weatherData?.toJson(),
           'historical_cases': historicalCases?.map((c) => c.toJson()).toList(),
         }),
-      );
+      ).timeout(_timeout);
 
+      print('[ML Service] Response status: ${response.statusCode}');
+      
       if (response.statusCode == 200) {
-        return MLPrediction.fromJson(jsonDecode(response.body));
+        final prediction = MLPrediction.fromJson(jsonDecode(response.body));
+        print('[ML Service] ✅ Prediction successful: ${prediction.predictedCases} cases');
+        return prediction;
       } else {
         throw Exception('Failed to get prediction: ${response.statusCode}');
       }
     } catch (e) {
+      print('[ML Service] ❌ Error calling API: $e');
+      print('[ML Service] Falling back to MOCK data');
       // Fallback to mock data on error
       return _generateMockPrediction(district, division);
     }

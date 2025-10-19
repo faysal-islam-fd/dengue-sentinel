@@ -46,6 +46,16 @@ dependencies:
   shared_preferences: ^2.3.3
   geolocator: ^13.0.2
   intl: ^0.20.1
+  # Camera and Image Processing
+  camera: ^0.10.5+9
+  image_picker: ^1.0.7
+  image: ^4.1.7
+  # File handling
+  path_provider: ^2.1.2
+  # ML/AI for image classification
+  tflite_flutter: ^0.10.4
+  # Image compression
+  flutter_image_compress: ^2.3.0
 
 dev_dependencies:
   flutter_test:
